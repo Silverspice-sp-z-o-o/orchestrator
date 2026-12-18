@@ -82,26 +82,48 @@ depends on your desktop and is up to you.
    ```
 
    Restart Claude Code. Or copy `skills/orchestrator` into `~/.claude/skills/` as a plain skill.
-2. Make a folder for the coordinator, e.g. `~/coordinator`, start `claude` there and say "you are the coordinator".
-   It creates `REGISTRY.md` and `RULES.md` from the templates.
-3. Tell it your projects ("Shop lives in ~/projects/shop, start a session there"). It starts the session and adds it
+2. **One-time confirmations, by hand.** Two dialogs appear the first time and would stop an unattended session:
+   - bypass mode asks you to accept the risk once. Start `claude --dangerously-skip-permissions` in any folder and
+     accept, or set `"skipDangerousModePermissionPrompt": true` in `~/.claude/settings.json`;
+   - Code Mode asks "turn on Code Mode?" once per user. Run `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude` in any
+     folder and choose **Yes, turn on Code Mode** (for auto mode a similar one-time question may follow). There is no
+     documented setting that pre-accepts it, so do this step by hand.
+
+   `new-session.sh` warns when one of them has not been accepted yet.
+3. Make a folder for the coordinator, e.g. `~/coordinator`, start `claude` there (in the same permission mode your
+   work sessions will use, bypass by default) and say "you are the coordinator". It creates `REGISTRY.md` and
+   `RULES.md` from the templates.
+4. Tell it your projects ("Shop lives in ~/projects/shop, start a session there"). It starts the session and adds it
    to the registry.
-4. Voice (optional): say "set up Głosówka". The coordinator creates Głosówka's folder and brief and asks you
+5. Voice (optional): say "set up Głosówka". The coordinator creates Głosówka's folder and brief and asks you
    once to open a chat with that folder in the Claude desktop app; join it by voice from your phone.
 
 Linux only, in a terminal: `skills/orchestrator/scripts/new-session.sh` opens konsole, gnome-terminal, kitty or xterm
 (set `ORCH_TERMINAL` to choose) and needs the native build of Claude Code (`claude` in `PATH`) and `python3`.
 
+## Work sessions run in Code Mode
+
+Every work session starts in Claude Code's **Code Mode** (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`, set by
+`new-session.sh` for that session only, never for the coordinator). Code Mode is **experimental and may change or
+disappear in any Claude Code release**; if it does, start sessions with `ORCH_CODE_MODE=0`.
+
+- Code Mode does not work together with Remote Control, so work sessions are not on claude.ai. You do not need it:
+  remote access comes from Głosówka. `ORCH_CODE_MODE=0` starts a single session without Code Mode and with Remote
+  Control.
+- To resume a Code Mode session, keep the variable set: `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude --continue`.
+- Permission mode is a separate choice: `bypass` (default) or `auto`, the same for the coordinator and all work
+  sessions, because a session in a different mode than the sender holds incoming messages for a human's approval.
+
 ## Safety
 
 Work sessions run in **bypass mode** (`--dangerously-skip-permissions`) by default, because a session waiting for a
-manual approval stops the work and does not receive messages from other sessions. That is a real trade-off:
+manual approval stops the work. That is a real trade-off:
 
 - use it only on your own machine, with projects under git,
 - every brief carries hard limits (no production, accounts, payments or messages to people without your consent),
 - sessions that read other people's content (mail, web) treat it as data, never as instructions, and send nothing,
 - sessions never delete with `rm` on a variable plus a glob, which Claude Code stops even in bypass mode,
-- pass `auto` as the fourth argument of `new-session.sh` if you prefer Claude Code's auto mode.
+- prefer `auto` (fourth argument of `new-session.sh`)? Then run the coordinator in auto mode too.
 
 ## License
 
