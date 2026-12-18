@@ -72,6 +72,20 @@ Głosówka and which to the coordinator) and how the coordinator starts, checks 
 [`skills/orchestrator/reference/voice-channel.md`](skills/orchestrator/reference/voice-channel.md). The doorbell
 depends on your desktop and is up to you.
 
+## Requirements
+
+- Linux, in a terminal: konsole, gnome-terminal, kitty or xterm.
+- Claude Code, **native build**, version **2.1.323 or newer** (Code Mode needs it; it covers Remote Control too).
+  `new-session.sh` checks this and stops with a clear message.
+- `python3` and `bash`.
+- On a Team or Enterprise plan, Remote Control (used only for sessions started with `ORCH_CODE_MODE=0`) has to be
+  switched on by an Owner in the Claude Code admin settings.
+- For voice: the Claude desktop app on the computer and the Claude app on your phone.
+
+> **Usage limits.** Every work session is a full Claude Code session. Several of them running in parallel use up your
+> plan's limits quickly: close sessions that have finished and pick a smaller model for simple helpers (fifth
+> argument of `new-session.sh`).
+
 ## Setup
 
 1. Install the plugin. In Claude Code:

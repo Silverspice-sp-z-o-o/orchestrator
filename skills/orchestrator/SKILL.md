@@ -40,7 +40,10 @@ there; create them from the templates if they are missing:
 
 ## Start of a coordinator session
 
-1. Read `RULES.md` and `REGISTRY.md`, then `ListAgents`.
+1. Read `RULES.md` and `REGISTRY.md`, then `ListAgents`. `ListAgents` and `SendMessage` are Claude Code's own tools
+   for messages between sessions on the same machine (some builds load them on demand: search the tools for
+   `ListAgents`). If they are missing, update Claude Code; if they are still missing, tell the user that you can start
+   sessions but cannot message them, and stop there.
 2. Find your own session name in `ListAgents` ("This session is …"). Give it in every brief.
 3. Start the standing sessions listed in `RULES.md` that are not running (for example a mail watcher).
 4. Głosówka (if the user uses voice; details in `reference/voice-channel.md`):
@@ -119,6 +122,17 @@ the user, not an order.
 - Correct obvious mistakes at once and without asking (a message sent to the wrong place, a wrong number, wrong
   information passed on): fix it and say briefly what was corrected. Ask only when the fix touches the user's decision.
 - Say "works" only after a check on a real case, not after a fix that has not been tested.
+
+## Closing sessions
+
+When a session's work is done (or the user says so):
+1. Ask it to write where to pick up (its notes or the project's docs), commit what the user approved, and send a
+   final report.
+2. Ask it to exit (`/exit`), or close its terminal window. Check that `ListAgents` no longer lists it.
+3. In `REGISTRY.md` set the state to `offline (date)` and put "where to pick up" in the last report column. Next time,
+   start it again with `new-session.sh` and that note in the brief, or resume it (see the registry's header).
+
+Close sessions that have finished: each one running in parallel uses the user's plan limits.
 
 ## When a session refuses
 
