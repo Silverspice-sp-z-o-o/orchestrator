@@ -2,7 +2,7 @@
 # Starts a Claude Code work session in its own terminal window.
 # Usage: new-session.sh "<Name>" "<folder>" "<brief>" [mode: bypass|auto] [model]
 # Marks the folder as trusted in ~/.claude.json and runs claude with --name and --remote-control.
-# Terminal: $ORCH_TERMINAL (konsole, gnome-terminal, kitty, xterm) or the first one found; Terminal.app on macOS.
+# Linux only. Terminal: $ORCH_TERMINAL (konsole, gnome-terminal, kitty, xterm) or the first one found.
 set -euo pipefail
 NAME="$1"; DIR="$(cd "$2" && pwd)"; BRIEF="$3"; MODE="${4:-bypass}"; MODEL="${5:-}"
 CLAUDE_BIN="$(command -v claude)" || { echo "claude not found in PATH" >&2; exit 1; }
@@ -17,12 +17,6 @@ ARGS=(--name "$NAME" --remote-control "$NAME")
 if [ "$MODE" = bypass ]; then ARGS+=(--dangerously-skip-permissions); else ARGS+=(--permission-mode auto); fi
 [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
 CMD=("$CLAUDE_BIN" "${ARGS[@]}" "$BRIEF")
-if [ "$(uname)" = Darwin ]; then
-  Q="cd $(printf '%q' "$DIR") && $(printf '%q ' "${CMD[@]}")"
-  Q="${Q//\\/\\\\}"; Q="${Q//\"/\\\"}"
-  osascript -e "tell application \"Terminal\" to do script \"$Q\"" >/dev/null
-  echo "Session \"$NAME\" starting in $DIR (mode $MODE)."; exit 0
-fi
 TERM_APP="${ORCH_TERMINAL:-}"
 if [ -z "$TERM_APP" ]; then
   for t in konsole gnome-terminal kitty xterm; do command -v "$t" >/dev/null && { TERM_APP="$t"; break; }; done

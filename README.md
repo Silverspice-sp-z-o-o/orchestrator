@@ -9,6 +9,9 @@ starts sessions and keeps track.
 
 ## Who it is for
 
+**Platform:** Linux only, in a terminal (konsole, gnome-terminal, kitty or xterm), with the native build of Claude
+Code.
+
 **Good fit:** one person with several projects going at once (apps, scripts, a mail helper, content), who wants to
 steer them from one place, also when away from the keyboard. You are fine with sessions working on their own inside
 clear limits and reporting back.
@@ -86,8 +89,8 @@ Details and rules for spoken replies: [`skills/orchestrator/reference/voice-chan
    to the registry.
 4. Optional: build or plug in a voice bridge that meets the contract above.
 
-`skills/orchestrator/scripts/new-session.sh` works on Linux (konsole, gnome-terminal, kitty, xterm; set `ORCH_TERMINAL` to choose) and macOS
-(Terminal.app). It needs `claude` in `PATH` and `python3`.
+Linux only, in a terminal: `skills/orchestrator/scripts/new-session.sh` opens konsole, gnome-terminal, kitty or xterm
+(set `ORCH_TERMINAL` to choose) and needs the native build of Claude Code (`claude` in `PATH`) and `python3`.
 
 ## Safety
 

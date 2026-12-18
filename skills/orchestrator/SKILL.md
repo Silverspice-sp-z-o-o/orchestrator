@@ -52,8 +52,8 @@ bash <this skill dir>/scripts/new-session.sh "<Name>" "<folder>" "<brief>" [bypa
 ```
 
 The script marks the folder as trusted, opens a terminal window and runs `claude --name <Name> --remote-control <Name>`
-with the brief as the first prompt. Terminal: `$ORCH_TERMINAL` or the first one found (konsole, gnome-terminal,
-kitty, xterm; Terminal.app on macOS).
+with the brief as the first prompt. Linux only. Terminal: `$ORCH_TERMINAL` or the first one found (konsole,
+gnome-terminal, kitty, xterm).
 
 - **Mode.** The workflow assumes `bypass` (`--dangerously-skip-permissions`): a session waiting for manual approval
   stops the work and does not receive messages from other sessions. Use it only on a machine you trust and only with
