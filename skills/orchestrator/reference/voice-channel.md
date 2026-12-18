@@ -1,9 +1,9 @@
 # Voice channel: Głosówka, the voice relay
 
 Claude Code has no voice. The Claude app does: you can talk to a chat as on a call. The voice channel puts a regular
-Claude chat between you and the coordinator. We call it **Głosówka** (Polish for "voice note"): the voice relay. You talk to it like on a call, it passes
-your words to the coordinator, and it reads you the coordinator's answers and the sessions' reports. It works in both
-directions and never does any work itself.
+Claude chat between you and the coordinator. We call it **Głosówka** (Polish for "voice note"): the voice relay. You
+talk to it like on a call, it passes your words to the coordinator, and it reads you the coordinator's answers and the
+sessions' reports. It works in both directions and never does any work itself.
 
 ```
 you (voice call in the Claude app)
