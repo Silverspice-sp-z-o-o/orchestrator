@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "orchestrator",
+  "description": "Orchestrator: one coordinator session for many Claude Code sessions, also by voice.",
+  "owner": {
+    "name": "Andrzej Górecki, Silverspice sp. z o.o.",
+    "url": "https://silverspice.pl"
+  },
+  "plugins": [
+    {
+      "name": "orchestrator",
+      "description": "One Claude Code session that runs all the others: starts a session per project with a brief, routes your commands, relays their reports, keeps a registry and your standing rules. Typed or by voice from your phone through an optional file bridge.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

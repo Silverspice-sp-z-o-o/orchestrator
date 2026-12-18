@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .t{font-size:17px;font-weight:700;fill:#0f172a}
+      .s{font-size:13px;fill:#334155}
+      .k{font-size:12px;fill:#64748b;font-style:italic}
+      .l{font-size:12.5px;fill:#475569}
+      .g{font-size:12.5px;fill:#15803d}
+      .h{font-size:13px;font-weight:700;letter-spacing:.08em;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1100" height="640" rx="18" fill="#f8fafc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#0f172a">Orchestrator: one place to steer every Claude Code session</text>
+  <text x="40" y="72" class="s">You talk (or type) to one coordinator. It starts the right sessions, hands them the work and brings their reports back.</text>
+
+  <text x="40" y="118" class="h">YOU</text>
+  <text x="300" y="118" class="h">BRIDGE (OPTIONAL)</text>
+  <text x="560" y="118" class="h">COORDINATOR</text>
+  <text x="840" y="118" class="h">WORK SESSIONS</text>
+
+  <!-- You -->
+  <rect x="40" y="134" width="210" height="120" rx="14" fill="#fff" stroke="#6366f1" stroke-width="2"/>
+  <text x="58" y="164" class="t">🎙 Voice on phone</text>
+  <text x="58" y="188" class="s">Claude app voice mode,</text>
+  <text x="58" y="206" class="s">a conversation that can</text>
+  <text x="58" y="224" class="s">write files on your computer</text>
+  <text x="58" y="243" class="k">Claude Code has no voice itself</text>
+
+  <rect x="40" y="290" width="210" height="80" rx="14" fill="#fff" stroke="#6366f1" stroke-width="2"/>
+  <text x="58" y="320" class="t">⌨ Typing</text>
+  <text x="58" y="344" class="s">straight into the coordinator,</text>
+  <text x="58" y="361" class="s">or from claude.ai / phone app</text>
+
+  <!-- Bridge -->
+  <rect x="300" y="134" width="210" height="236" rx="14" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="318" y="164" class="t">📂 File bridge</text>
+  <text x="318" y="190" class="s">inbox: one file</text>
+  <text x="318" y="208" class="s">per spoken message</text>
+  <text x="318" y="238" class="s">listener wakes the</text>
+  <text x="318" y="256" class="s">coordinator</text>
+  <text x="318" y="286" class="s">reply command + doorbell</text>
+  <text x="318" y="304" class="s">read the answer aloud</text>
+  <text x="318" y="334" class="s">push notification</text>
+  <text x="318" y="352" class="s">as fallback</text>
+
+  <!-- Coordinator -->
+  <rect x="560" y="134" width="230" height="236" rx="14" fill="#0f172a"/>
+  <text x="580" y="164" font-size="17" font-weight="700" fill="#fff">🧭 Coordinator session</text>
+  <text x="580" y="188" font-size="13" fill="#cbd5e1">skill: orchestrator</text>
+  <text x="580" y="218" font-size="13" fill="#e2e8f0">✓ routes every command</text>
+  <text x="580" y="238" font-size="13" fill="#e2e8f0">✓ starts sessions with a brief</text>
+  <text x="580" y="258" font-size="13" fill="#e2e8f0">✓ relays reports at once</text>
+  <text x="580" y="278" font-size="13" fill="#e2e8f0">✗ never does the work itself</text>
+  <rect x="580" y="298" width="92" height="56" rx="8" fill="#1e293b"/>
+  <text x="590" y="322" font-size="12.5" fill="#fbbf24">REGISTRY.md</text>
+  <text x="590" y="341" font-size="11.5" fill="#94a3b8">who does what</text>
+  <rect x="682" y="298" width="92" height="56" rx="8" fill="#1e293b"/>
+  <text x="692" y="322" font-size="12.5" fill="#fbbf24">RULES.md</text>
+  <text x="692" y="341" font-size="11.5" fill="#94a3b8">your rules</text>
+
+  <!-- Work sessions -->
+  <rect x="840" y="134" width="220" height="68" rx="12" fill="#fff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="856" y="160" class="t">App project</text>
+  <text x="856" y="183" class="s">its own folder and skills</text>
+  <rect x="840" y="218" width="220" height="68" rx="12" fill="#fff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="856" y="244" class="t">Another project</text>
+  <text x="856" y="267" class="s">runs in parallel</text>
+  <rect x="840" y="302" width="220" height="68" rx="12" fill="#fff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="856" y="328" class="t">Standing helper</text>
+  <text x="856" y="351" class="s">e.g. mail watcher: drafts only</text>
+
+  <!-- Arrows: commands -->
+  <path d="M250 180H296" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M510 200H556" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M250 330H275V410H620V374" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M790 170H836" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M790 250H836" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M790 334H836" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="792" y="162" class="l">brief</text>
+
+  <!-- Reports back -->
+  <path d="M950 370V440H740V374" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#b)"/>
+  <text x="742" y="462" class="g">reports by themselves: accepted → progress → done</text>
+    <path d="M560 260H514" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#b)"/>
+  <path d="M300 230H254" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#b)"/>
+  <text x="256" y="252" class="g">spoken</text>
+
+  <!-- Legend / footer -->
+  <line x1="40" y1="500" x2="1060" y2="500" stroke="#e2e8f0"/>
+  <path d="M40 532H80" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="90" y="536" class="s">command</text>
+  <path d="M180 532H220" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+  <text x="230" y="536" class="s">report</text>
+  <text x="40" y="574" class="s">Every session works in its own folder with its own skills. Sessions run without approval prompts (bypass mode),</text>
+  <text x="40" y="594" class="s">within the hard limits from their brief: no production, accounts, payments or messages to people without your consent.</text>
+  <text x="40" y="620" class="k">Orchestrator for Claude Code · Silverspice sp. z o.o.</text>
+</svg>

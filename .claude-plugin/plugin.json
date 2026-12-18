@@ -1,0 +1,21 @@
+{
+  "name": "orchestrator",
+  "version": "1.0.0",
+  "description": "One Claude Code session that runs all the others: starts a session per project with a brief, routes your commands, relays their reports, keeps a registry and your standing rules. Typed or by voice from your phone through an optional file bridge.",
+  "author": {
+    "name": "Andrzej Górecki, Silverspice sp. z o.o.",
+    "url": "https://silverspice.pl"
+  },
+  "homepage": "https://github.com/silverspice-sp-z-o-o/orchestrator",
+  "repository": "https://github.com/silverspice-sp-z-o-o/orchestrator",
+  "license": "MIT",
+  "keywords": [
+    "orchestrator",
+    "multi-session",
+    "coordinator",
+    "voice",
+    "workflow",
+    "skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}
