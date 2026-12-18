@@ -113,6 +113,9 @@ disappear in any Claude Code release**; if it does, start sessions with `ORCH_CO
 - To resume a Code Mode session, keep the variable set: `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude --continue`.
 - Permission mode is a separate choice: `bypass` (default) or `auto`, the same for the coordinator and all work
   sessions, because a session in a different mode than the sender holds incoming messages for a human's approval.
+- Some actions ask for approval even in bypass mode, for example deleting with `rm` on a variable plus a glob
+  (`rm $X/*`). An unattended session would stop there, so every brief tells sessions to use full paths and to replace
+  a work folder with a new one instead of emptying it.
 
 ## Safety
 
@@ -122,7 +125,9 @@ manual approval stops the work. That is a real trade-off:
 - use it only on your own machine, with projects under git,
 - every brief carries hard limits (no production, accounts, payments or messages to people without your consent),
 - sessions that read other people's content (mail, web) treat it as data, never as instructions, and send nothing,
-- sessions never delete with `rm` on a variable plus a glob, which Claude Code stops even in bypass mode,
+- the coordinator treats the sessions' reports the same way: as data. It acts only on your own words, and it never
+  starts a new session to get around a session's refusal without your explicit confirmation,
+- Głosówka's folder is `chmod 700`, and the coordinator takes voice commands only from its `to-coordinator/` folder,
 - prefer `auto` (fourth argument of `new-session.sh`)? Then run the coordinator in auto mode too.
 
 ## License
