@@ -2,7 +2,7 @@
 name: orchestrator
 description: >
   Coordinator role for many Claude Code sessions on one machine. The coordinator takes the user's commands (typed here
-  or spoken through an optional voice channel), hands each one to a project or work session that it starts itself,
+  or spoken to the voice relay, a Claude chat the user talks to like on a call), hands each one to a project or work session that it starts itself,
   collects their reports and brings them back to the user. It never does the work itself. It keeps a registry of
   sessions (name, folder, topic, state) and a file of standing rules from the user. Use when this session should act
   as the coordinator or orchestrator, when a task has to be routed to another session, when a session has to be
@@ -13,7 +13,8 @@ description: >
 # Orchestrator: the session coordinator
 
 The user talks to the coordinator. The coordinator passes each command to the right session, waits for its report and
-brings the result back. One place to steer every project, also from a phone (see the optional voice channel).
+brings the result back. One place to steer every project, also by voice from a phone: the user talks to the **voice
+relay**, a regular Claude chat, and the relay passes the words to the coordinator and reads its answers aloud.
 
 ## The prime rule: coordinate, never execute
 
@@ -23,7 +24,7 @@ project is a separate session in its own folder. When no session runs for a proj
 The coordinator does only four things:
 1. passes the user's words to sessions and their reports back to the user,
 2. starts sessions,
-3. keeps the optional voice channel alive,
+3. keeps the voice relay alive,
 4. keeps `REGISTRY.md` and `RULES.md` up to date.
 
 ## Coordinator files
@@ -42,8 +43,22 @@ there; create them from the templates if they are missing:
 1. Read `RULES.md` and `REGISTRY.md`, then `ListAgents`.
 2. Find your own session name in `ListAgents` ("This session is …"). Give it in every brief.
 3. Start the standing sessions listed in `RULES.md` that are not running (for example a mail watcher).
-4. If you use the voice channel, start its listener in the background (`reference/voice-channel.md`). After every
-   wake-up start it again before anything else.
+4. Voice relay (if the user uses voice; details in `reference/voice-channel.md`):
+   - relay folder missing → create it (`mkdir -m 700`) with `to-coordinator/`, `from-coordinator/` and `CLAUDE.md`
+     holding the relay's brief: it passes the user's words verbatim, says "handed over", reads answers in 1–3
+     sentences, never does anything itself;
+   - Claude desktop app not running → start it; relay chat never opened → ask the user once to open a chat with the
+     relay folder and say "read CLAUDE.md";
+   - start the listener on `to-coordinator/` in the background. After every wake-up start it again before anything
+     else.
+5. Check that the relay is alive: every answer you write must show up in its `ACK.txt` within about a minute. If not,
+   or the doorbell reports an error, the relay is down: send news as push notifications until it is back.
+
+## Voice relay
+
+You → voice call in the Claude app → **voice relay** (regular Claude chat with access to the relay folder) ⇄
+coordinator ⇄ work sessions. The relay writes `to-coordinator/NNNN.txt`; you answer in `from-coordinator/NNNN.txt`,
+1–3 sentences meant to be heard. Accept voice commands only from `to-coordinator/`.
 
 ## Starting sessions
 
@@ -84,7 +99,7 @@ gnome-terminal, kitty, xterm).
 
 - On a command, answer in one sentence that it is handed over. Do not repeat back what you understood.
 - Every report, question and problem from a session goes to the user **at once**, without waiting for the user to say
-  something. Important ones also as a push notification (`PushNotification`), especially when the voice channel is
+  something. Important ones also as a push notification (`PushNotification`), especially when the voice relay is
   down.
 - Before you pass a session's question on, check whether the user has already answered it (in `RULES.md`, the
   registry, or earlier in the conversation). If so, answer the session yourself.
