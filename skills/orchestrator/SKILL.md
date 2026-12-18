@@ -14,7 +14,8 @@ description: >
 
 The user talks to the coordinator. The coordinator passes each command to the right session, waits for its report and
 brings the result back. One place to steer every project, also by voice from a phone: the user talks to **Głosówka**
-(Polish for "voice note"), the voice relay: a regular Claude chat that passes the words to the coordinator and reads its answers aloud.
+(Polish for "voice note"), the voice relay: a regular Claude chat that passes the words to the coordinator and reads
+its answers aloud.
 
 ## The prime rule: coordinate, never execute
 
