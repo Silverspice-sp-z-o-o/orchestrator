@@ -18,7 +18,7 @@
   </defs>
   <rect width="1100" height="660" rx="18" fill="#f8fafc"/>
   <text x="40" y="46" font-size="24" font-weight="800" fill="#0f172a">Orchestrator: one place to steer every Claude Code session</text>
-  <text x="40" y="72" class="s">Talk to the voice relay like on a call, or type to the coordinator. It starts sessions, hands them the work and brings reports back.</text>
+  <text x="40" y="72" class="s">Talk to Głosówka like on a call, or type to the coordinator. It starts sessions, hands them the work and brings reports back.</text>
 
   <text x="40" y="118" class="h">YOU</text>
   <text x="290" y="118" class="h">VOICE RELAY</text>
@@ -40,7 +40,7 @@
 
   <!-- Voice relay -->
   <rect x="290" y="134" width="220" height="246" rx="14" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
-  <text x="308" y="164" class="t">🗣 Voice relay</text>
+  <text x="308" y="164" class="t">🗣 Głosówka</text>
   <text x="308" y="188" class="s">a regular Claude chat</text>
   <text x="308" y="206" class="s">with access to one folder</text>
   <text x="308" y="230" class="s">✓ passes your words verbatim</text>
@@ -50,7 +50,7 @@
   <text x="316" y="306" class="m">to-coordinator/NNNN</text>
   <text x="316" y="324" class="m">from-coordinator/NNNN</text>
   <text x="316" y="342" class="m">ACK.txt · doorbell</text>
-  <text x="316" y="358" font-size="11" fill="#b45309">relay folder, chmod 700</text>
+  <text x="316" y="358" font-size="11" fill="#b45309">its folder, chmod 700</text>
 
   <!-- Coordinator -->
   <rect x="560" y="134" width="230" height="246" rx="14" fill="#0f172a"/>
@@ -96,7 +96,7 @@
   <path d="M290 230H244" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#b)"/>
   <text x="246" y="250" class="g">aloud</text>
   <path d="M600 384V500H20V194H36" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="2 4" fill="none" marker-end="url(#b)"/>
-  <text x="280" y="494" class="g">push notification when the relay is down</text>
+  <text x="280" y="494" class="g">push notification when Głosówka is down</text>
 
   <!-- Legend / footer -->
   <line x1="40" y1="524" x2="1060" y2="524" stroke="#e2e8f0"/>
