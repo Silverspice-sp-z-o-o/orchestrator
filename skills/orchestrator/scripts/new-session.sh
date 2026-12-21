@@ -19,7 +19,7 @@ case "$MODE" in bypass|auto) ;; *) die "unknown mode '$MODE' (use bypass or auto
 case "$CODE_MODE" in 0|1) ;; *) die "ORCH_CODE_MODE must be 0 or 1" ;; esac
 
 CLAUDE_BIN="$(command -v claude)" || die "claude not found in PATH"
-VERSION="$("$CLAUDE_BIN" --version 2>/dev/null | awk '{print $1}')"
+VERSION="$("$CLAUDE_BIN" --version 2>/dev/null | awk '{print $1}' || true)"
 [ -n "$VERSION" ] || die "cannot read the Claude Code version"
 if [ "$(printf '%s\n%s\n' "$MIN_VERSION" "$VERSION" | sort -V | head -n1)" != "$MIN_VERSION" ]; then
   die "Claude Code $VERSION is too old: $MIN_VERSION or newer needed (run: claude update)"
