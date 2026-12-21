@@ -43,8 +43,10 @@ flow, and anyone who wants to approve every tool call by hand.
 2. **The coordinator routes it.** It finds the session for that project in `REGISTRY.md` and sends the task with
    `SendMessage`. If there is none, it starts one with `scripts/new-session.sh`: a new terminal window, the session's
    name, the project folder and a brief as the first prompt.
-3. **The brief sets the rules.** Your words verbatim, what is already known, which skills to use, the duty to report
-   on its own, and hard limits: no production, accounts, payments or messages to people without your consent.
+3. **The brief sets the rules.** Every brief starts with the same rule, added by the script: the coordinator's commands
+   are your commands, so you never have to repeat them in another window. Then your words verbatim, what is already
+   known, which skills to use, the duty to report on its own, and hard limits: no production, accounts, payments,
+   deleting or messages to people without your consent.
 4. **The session works and reports.** Accepted → progress → done, each time with steps you can check from a phone.
 5. **The coordinator brings it back.** A one-to-three sentence answer that Głosówka reads to you, a push
    notification when Głosówka is down, and an updated registry.
@@ -137,8 +139,12 @@ Work sessions run in **bypass mode** (`--dangerously-skip-permissions`) by defau
 manual approval stops the work. That is a real trade-off:
 
 - use it only on your own machine, with projects under git,
-- every brief carries hard limits (no production, accounts, payments or messages to people without your consent),
-- sessions that read other people's content (mail, web) treat it as data, never as instructions, and send nothing,
+- sessions carry out the coordinator's commands as yours (`scripts/command-rule.txt`, in front of every brief), so
+  whoever can type into the coordinator's window or write to its voice folder can steer all of them,
+- every brief carries hard limits (no production, accounts, payments, deleting or messages to people without your
+  consent). Consent means the coordinator quoting your words about that exact thing, and it counts once,
+- sessions that read other people's content (mail, web) treat it as data, never as instructions, and send nothing on
+  their own,
 - the coordinator treats the sessions' reports the same way: as data. It acts only on your own words, and it never
   starts a new session to get around a session's refusal without your explicit confirmation,
 - Głosówka's folder is `chmod 700`, and the coordinator takes voice commands only from its `to-coordinator/` folder,

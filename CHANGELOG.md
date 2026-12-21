@@ -10,6 +10,10 @@
 - **Work sessions run in Code Mode** (experimental), set per session by `new-session.sh`; `ORCH_CODE_MODE=0` turns it
   off for one session and gives it Remote Control instead. Resuming needs the variable; documented everywhere.
 - **One permission mode** for the coordinator and all sessions (bypass by default, or auto), with the reason.
+- **The coordinator's commands are the user's commands, in every brief.** `new-session.sh` puts `command-rule.txt` in
+  front of the brief, so sessions no longer send the user back to repeat a command. Sensitive steps still need the
+  user's words, quoted by the coordinator. The script now requires `ORCH_COORDINATOR` (the coordinator's session name).
+- **Test:** `bash tests/new-session.test.sh` runs the script with a stand-in `claude` and terminal.
 - **`new-session.sh` fixes:** version check (2.1.323+, native build), usage message, clear errors for a missing folder
   and unknown modes, `--` before the brief, `~/.claude.json` keeps its permissions and is written only when needed,
   warnings for one-time confirmations, shellcheck clean.

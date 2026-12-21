@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Starts a Claude Code work session in its own terminal window. Linux only.
-# Usage: new-session.sh <Name> <folder> <brief> [bypass|auto] [model]
+# Usage: ORCH_COORDINATOR="<coordinator's session name>" new-session.sh <Name> <folder> <brief> [bypass|auto] [model]
+#   ORCH_COORDINATOR is required: every brief starts with command-rule.txt, which tells the new session that commands
+#   from the session with that name are the user's commands.
 #   Work sessions run in Code Mode (CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1, set only for that session).
 #   ORCH_CODE_MODE=0 turns Code Mode off for one session; it then gets --remote-control instead
 #   (Code Mode does not work together with Remote Control).
@@ -13,6 +15,13 @@ usage() { echo "Usage: new-session.sh <Name> <folder> <brief> [bypass|auto] [mod
 if [ $# -lt 3 ] || [ $# -gt 5 ]; then usage; fi
 NAME="$1"; BRIEF="$3"; MODE="${4:-bypass}"; MODEL="${5:-}"; CODE_MODE="${ORCH_CODE_MODE:-1}"
 if [ -z "$NAME" ] || [ -z "$BRIEF" ]; then usage; fi
+COORDINATOR="${ORCH_COORDINATOR:-}"
+[ -n "$COORDINATOR" ] || die "set ORCH_COORDINATOR to the coordinator's own session name (\"This session is …\" in ListAgents)"
+case "$COORDINATOR" in *$'\n'*) die "ORCH_COORDINATOR must be one line" ;; esac
+RULE_FILE="$(dirname "$(readlink -f "$0")")/command-rule.txt"
+[ -s "$RULE_FILE" ] || die "missing $RULE_FILE"
+RULE="$(cat "$RULE_FILE")"
+BRIEF="${RULE//\{COORDINATOR\}/"$COORDINATOR"}"$'\n'"$BRIEF"
 [ -d "$2" ] || die "folder does not exist: $2"
 DIR="$(cd "$2" && pwd)"
 case "$MODE" in bypass|auto) ;; *) die "unknown mode '$MODE' (use bypass or auto)" ;; esac
